@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head><title>Profile</title></head>
+<body>
+  <h1>User Profile</h1>
+  <p>Username: {{ user["username"] }}</p>
+  <p>First Name: {{ user["firstname"] }}</p>
+  <p>Last Name: {{ user["lastname"] }}</p>
+  <p>Email: {{ user["email"] }}</p>
+  <p>Address: {{ user["address"] }}</p>
+
+  <h2>Upload Limerick.txt</h2>
+  <form method="POST" enctype="multipart/form-data">
+    <input type="file" name="limerick" accept=".txt"><br>
+    <input type="submit" value="Upload">
+  </form>
+
+  {% if word_count is not none %}
+    <p>Word count in Limerick.txt: {{ word_count }}</p>
+  {% endif %}
+
+  {% if download %}
+    <a href="/download_limerick">Download Limerick.txt</a>
+  {% endif %}
+</body>
+</html>
